@@ -12,7 +12,7 @@ import { classNameFactory } from "@utils/css";
 import { findComponentByCodeLazy } from "@webpack";
 import { FluxDispatcher, GuildStore, IconUtils, React, useEffect, useMemo, useRef, useState } from "@webpack/common";
 
-import { MessageNotification, NotificationData } from "./Notifications";
+import { MessageNotification, NotificationData, NotificationOptions } from "./Notifications";
 
 export const cl = classNameFactory("vc-toast-notifications-");
 const MessageComponent = findComponentByCodeLazy("childrenExecutedCommand:", ".hideAccessories");
@@ -60,12 +60,12 @@ function renderContextHeader(channel: MessageNotification["channel"]): React.Rea
     return null;
 }
 
-export default ErrorBoundary.wrap(function NotificationComponent(props: NotificationData) {
+export default ErrorBoundary.wrap(function NotificationComponent(props: NotificationData & Pick<NotificationOptions, "timeout" | "opacity">) {
     const [isHover, setIsHover] = useState(false);
     const [elapsed, setElapsed] = useState(0);
 
-    const timeout = (PluginSettings.store.timeout ?? 5) * 1000;
-    const opacity = PluginSettings.store.opacity / 100;
+    const timeout = (props.timeout ?? PluginSettings.store.timeout ?? 5) * 1000;
+    const opacity = (props.opacity ?? PluginSettings.store.opacity) / 100;
     const startRef = useRef(Date.now());
 
     useEffect(() => {

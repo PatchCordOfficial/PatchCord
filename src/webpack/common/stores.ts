@@ -152,3 +152,57 @@ waitForStore("ThemeStore", m => {
     // For this reason, use a non import access here.
     Vencord.Api.Themes.initQuickCssThemeStore(m);
 });
+
+export let ExpandedGuildFolderStore: t.ExpandedGuildFolderStore;
+waitForStore("ExpandedGuildFolderStore", m => ExpandedGuildFolderStore = m);
+
+export let SortedGuildStore: t.SortedGuildStore;
+waitForStore("SortedGuildStore", m => SortedGuildStore = m);
+
+export let AuthSessionsStore: t.AuthSessionsStore;
+waitForStore("AuthSessionsStore", m => AuthSessionsStore = m);
+
+export let ClientThemesBackgroundStore: t.ClientThemesBackgroundStore;
+waitForStore("ClientThemesBackgroundStore", m => ClientThemesBackgroundStore = m);
+
+export let StickersPersistedStore: t.StickersPersistedStore;
+waitForStore("StickersPersistedStore", m => StickersPersistedStore = m);
+
+export let GIFPickerViewStore: t.GIFPickerViewStore;
+waitForStore("GIFPickerViewStore", m => GIFPickerViewStore = m);
+
+export let CollapsedVoiceChannelStore: t.CollapsedVoiceChannelStore;
+waitForStore("CollapsedVoiceChannelStore", m => CollapsedVoiceChannelStore = m);
+
+export let ReferencedMessageStore: t.ReferencedMessageStore;
+waitForStore("ReferencedMessageStore", m => ReferencedMessageStore = m);
+
+export let MessageRequestStore: t.MessageRequestStore;
+waitForStore("MessageRequestStore", m => MessageRequestStore = m);
+
+export let SessionsStore: t.SessionsStore;
+waitForStore("SessionsStore", m => SessionsStore = m);
+
+export let GuildAvailabilityStore: t.GuildAvailabilityStore;
+waitForStore("GuildAvailabilityStore", m => GuildAvailabilityStore = m);
+
+export let UserGuildJoinRequestStore: t.UserGuildJoinRequestStore;
+waitForStore("UserGuildJoinRequestStore", m => UserGuildJoinRequestStore = m);
+
+export let BasicGuildStore: t.BasicGuildStore;
+waitForStore("BasicGuildStore", m => BasicGuildStore = m);
+
+export let GuildProfileStore: t.GuildProfileStore;
+waitForStore("GuildProfileStore", m => GuildProfileStore = m);
+
+export let SafetyHubStore: t.SafetyHubStore;
+waitForStore("SafetyHubStore", m => SafetyHubStore = m);
+
+export let PrivateChannelSortStore: t.PrivateChannelSortStore;
+waitForStore("PrivateChannelSortStore", m => PrivateChannelSortStore = m);
+
+export let JoinedThreadsStore: t.JoinedThreadsStore;
+waitForStore("JoinedThreadsStore", m => JoinedThreadsStore = m);
+
+export let GuildReadStateStore: t.GuildReadStateStore;
+waitForStore("GuildReadStateStore", m => GuildReadStateStore = m);

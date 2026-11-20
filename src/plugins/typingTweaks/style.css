@@ -1,9 +1,9 @@
 .vc-typing-tweaks-user {
     cursor: pointer;
+}
 
-    [class*="wrapper"] {
-        display: inline-block;
-        margin-right: 0.25em;
-        vertical-align: -4px;
-    }
+.vc-typing-tweaks-avatar {
+    display: inline-block;
+    margin-right: 0.25em;
+    vertical-align: -4px;
 }

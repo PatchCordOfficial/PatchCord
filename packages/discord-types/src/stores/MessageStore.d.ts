@@ -10,6 +10,7 @@ export interface MessageCache {
 }
 
 export interface ChannelMessages {
+    readonly length: number;
     channelId: string;
     ready: boolean;
     cached: boolean;

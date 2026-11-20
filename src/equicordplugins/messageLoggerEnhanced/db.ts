@@ -196,10 +196,7 @@ export async function getMessagesByChannelAndAfterTimestampIDB(channel_id: strin
 
     const cursor = await index.openCursor(IDBKeyRange.bound([channel_id, start], [channel_id, "\uffff"]));
 
-    if (!cursor) {
-        console.log("No messages found in range");
-        return [];
-    }
+    if (!cursor) return [];
 
     const messages: DBMessageRecord[] = [];
     for await (const c of cursor) {

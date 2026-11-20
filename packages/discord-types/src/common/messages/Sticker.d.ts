@@ -33,3 +33,4 @@ export interface PremiumStickerPack {
     sku_id: string;
     stickers: PackSticker[];
 }
+export type StickerItem = Pick<Sticker, "format_type" | "id" | "name">;

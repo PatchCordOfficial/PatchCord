@@ -312,3 +312,4 @@ export type MessageTypeSets = Record<
     "UNDELETABLE" | "GUILD_DISCOVERY_STATUS" | "USER_MESSAGE" | "NOTIFIABLE_SYSTEM_MESSAGE" | "REPLYABLE" | "FORWARDABLE" | "REFERENCED_MESSAGE_AVAILABLE" | "AVAILABLE_IN_GUILD_FEED" | "DEADCHAT_PROMPTS" | "NON_COLLAPSIBLE" | "NON_PARSED" | "AUTOMOD_INCIDENT_ACTIONS" | "SELF_MENTIONABLE_SYSTEM" | "SCHEDULABLE",
     Set<MessageType>
 >;
+export type BasicMessage = Pick<Message, "type" | "content" | "timestamp" | "editedTimestamp" | "flags" | "attachments" | "components" | "embeds" | "stickerItems" | "mentions" | "mentionRoles" | "hasFlag">;

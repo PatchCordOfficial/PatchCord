@@ -20,7 +20,7 @@ import ErrorBoundary from "@components/ErrorBoundary";
 import { Flex } from "@components/Flex";
 import { CopyIdIcon, InfoIcon, OwnerCrownIcon } from "@components/Icons";
 import { buildExtraRoleContextMenuItems } from "@plugins/betterRoleContext";
-import { cl, getGuildPermissionSpecMap, loadGetGuildPermissionSpecMap } from "@plugins/permissionsViewer/utils";
+import { cl, getGuildPermissionSpecMap } from "@plugins/permissionsViewer/utils";
 import { copyToClipboard } from "@utils/clipboard";
 import { getIntlMessage, getUniqueUsername } from "@utils/discord";
 import { Guild, RenderModalProps, Role, RoleOrUserPermission, UnicodeEmoji, User } from "@vencord/discord-types";
@@ -178,6 +178,7 @@ function RolesAndUsersPermissionsComponent({ permissions, guild, modalProps, hea
                             })();
 
                             if (overrideType === "default") return null;
+                            const { title, description } = guildPermissionSpecMap[String(bit)];
 
                             return (
                                 <div key={bit} className={cl("modal-perms-item")}>
@@ -185,16 +186,13 @@ function RolesAndUsersPermissionsComponent({ permissions, guild, modalProps, hea
                                         {overrideType === "allowed" && <PermissionAllowedIcon />}
                                         {overrideType === "denied" && <PermissionDeniedIcon />}
                                     </div>
-                                    <Text variant="text-md/normal">{guildPermissionSpecMap[String(bit)].title}</Text>
+                                    <Text variant="text-md/normal">{title}</Text>
 
-                                    <Tooltip text={
-                                        (() => {
-                                            const { description } = guildPermissionSpecMap[String(bit)];
-                                            return typeof description === "function" ? i18n.intl.format(description, {}) : description;
-                                        })()
-                                    }>
-                                        {props => <InfoIcon {...props} />}
-                                    </Tooltip>
+                                    {description != null && (
+                                        <Tooltip text={typeof description === "function" ? i18n.intl.format(description, {}) : description}>
+                                            {props => <InfoIcon {...props} />}
+                                        </Tooltip>
+                                    )}
                                 </div>
                             );
                         })}
@@ -281,8 +279,6 @@ const RolesAndUsersPermissions = ErrorBoundary.wrap(RolesAndUsersPermissionsComp
 
 export default function openRolesAndUsersPermissionsModal(permissions: Array<RoleOrUserPermission>, guild: Guild, header: string) {
     return openModalLazy(async () => {
-        await loadGetGuildPermissionSpecMap();
-
         return modalProps => (
             <RolesAndUsersPermissions
                 modalProps={modalProps}

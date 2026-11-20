@@ -35,7 +35,7 @@
     --vc-toast-notifications-position-offset: 1rem;
 }
 
-#vc-toast-notifications-container {
+.vc-toast-notifications-container {
     position: fixed;
     z-index: 2147483647;
     display: flex;
@@ -44,14 +44,14 @@
     max-height: calc(100vh - var(--vc-toast-notifications-position-offset) * 2);
 }
 
-#vc-toast-notifications-container.vc-toast-notifications-position-bottom-left,
-#vc-toast-notifications-container.vc-toast-notifications-position-bottom-right {
+.vc-toast-notifications-container.vc-toast-notifications-position-bottom-left,
+.vc-toast-notifications-container.vc-toast-notifications-position-bottom-right {
     flex-direction: column;
     justify-content: flex-end;
 }
 
-#vc-toast-notifications-container.vc-toast-notifications-position-top-left,
-#vc-toast-notifications-container.vc-toast-notifications-position-top-right {
+.vc-toast-notifications-container.vc-toast-notifications-position-top-left,
+.vc-toast-notifications-container.vc-toast-notifications-position-top-right {
     flex-direction: column-reverse;
     justify-content: flex-start;
 }
@@ -201,22 +201,22 @@
 }
 
 /* Container positioning. */
-#vc-toast-notifications-container.vc-toast-notifications-position-bottom-left {
+.vc-toast-notifications-container.vc-toast-notifications-position-bottom-left {
     bottom: var(--vc-toast-notifications-position-offset);
     left: var(--vc-toast-notifications-position-offset);
 }
 
-#vc-toast-notifications-container.vc-toast-notifications-position-top-left {
+.vc-toast-notifications-container.vc-toast-notifications-position-top-left {
     top: var(--vc-toast-notifications-position-offset);
     left: var(--vc-toast-notifications-position-offset);
 }
 
-#vc-toast-notifications-container.vc-toast-notifications-position-top-right {
+.vc-toast-notifications-container.vc-toast-notifications-position-top-right {
     top: var(--vc-toast-notifications-position-offset);
     right: var(--vc-toast-notifications-position-offset);
 }
 
-#vc-toast-notifications-container.vc-toast-notifications-position-bottom-right {
+.vc-toast-notifications-container.vc-toast-notifications-position-bottom-right {
     bottom: var(--vc-toast-notifications-position-offset);
     right: var(--vc-toast-notifications-position-offset);
 }
