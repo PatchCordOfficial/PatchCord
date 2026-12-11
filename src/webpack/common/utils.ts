@@ -138,8 +138,14 @@ export const Toasts = {
 /**
  * Show a simple toast. If you need more options, use Toasts.show manually
  */
-export function showToast(message: string, type = ToastType.MESSAGE, options?: ToastOptions) {
-    Toasts.show(Toasts.create(message, type, options));
+const showNativeToast: (data: t.ToastData) => void = findByCodeLazy(".currentToastMap.get(", "setState");
+
+export function showToast(message: string | t.ToastData, type = ToastType.MESSAGE, options?: ToastOptions) {
+    if (typeof message === "string") {
+        Toasts.show(Toasts.create(message, type, options));
+    } else {
+        showNativeToast(message);
+    }
 }
 
 export const UserUtils = {

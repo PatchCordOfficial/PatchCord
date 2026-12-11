@@ -7,7 +7,7 @@
 import { isPluginEnabled } from "@api/PluginManager";
 import { definePluginSettings, Settings } from "@api/Settings";
 import fakeNitro from "@plugins/fakeNitro";
-import { EquicordDevs } from "@utils/constants";
+import { Devs } from "@utils/constants";
 import { localStorage } from "@utils/localStorage";
 import definePlugin, { OptionType } from "@utils/types";
 
@@ -90,7 +90,7 @@ export default definePlugin({
     name: "EquibopStreamFixes",
     description: "Tries to fix stream quality on Equibop by patching Discord's encoder and quality restrictions.",
     tags: ["Voice"],
-    authors: [EquicordDevs.creations],
+    authors: [Devs.creations],
     settings,
 
     patches: [
@@ -99,8 +99,8 @@ export default definePlugin({
             replacement: [
                 // override default stream quality with configured bitrate/resolution/fps
                 {
-                    match: /(this\.goliveMaxQuality)=(this\.getDefaultGoliveQuality\(\))/,
-                    replace: "$1=$self.patchStreamQuality($2)",
+                    match: /this\.getDefaultGoliveQuality\(\)/,
+                    replace: "$self.patchStreamQuality($&)",
                 },
                 // inject configured quality when stream settings change mid-stream
                 {

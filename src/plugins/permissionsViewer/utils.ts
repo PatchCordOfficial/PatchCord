@@ -19,13 +19,25 @@
 import { classNameFactory } from "@utils/css";
 import { Guild, GuildMember, Role } from "@vencord/discord-types";
 import { PermissionOverwriteType } from "@vencord/discord-types/enums";
-import { extractAndLoadChunksLazy, findByPropsLazy } from "@webpack";
-import { GuildRoleStore } from "@webpack/common";
+import { filters, find } from "@webpack";
+import { GuildRoleStore, i18n, lodash, PermissionsBits } from "@webpack/common";
 
 import { PermissionsSortOrder, settings } from ".";
 
-export const loadGetGuildPermissionSpecMap = extractAndLoadChunksLazy([".PRIMARY,badgeTooltipDelay:"]);
-export const { getGuildPermissionSpecMap } = findByPropsLazy("getGuildPermissionSpecMap");
+interface PermissionSpec {
+    title: string;
+    description?: string | Parameters<typeof i18n.intl.format>[0];
+}
+
+export function getGuildPermissionSpecMap(guild: Guild): Record<string, PermissionSpec> {
+    const module: { getGuildPermissionSpecMap(guild: Guild): Record<string, PermissionSpec>; } | null =
+        find(filters.byProps("getGuildPermissionSpecMap"), { isIndirect: true });
+
+    return {
+        ...Object.fromEntries(Object.entries(PermissionsBits).map(([name, bit]) => [String(bit), { title: lodash.startCase(name.toLowerCase()) }])),
+        ...module?.getGuildPermissionSpecMap(guild)
+    };
+}
 
 export const cl = classNameFactory("vc-permviewer-");
 

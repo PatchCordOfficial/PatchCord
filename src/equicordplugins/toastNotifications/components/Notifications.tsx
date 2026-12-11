@@ -12,30 +12,40 @@ import type { Root } from "react-dom/client";
 
 import NotificationComponent from "./NotificationComponent";
 
-let NotificationQueue: JSX.Element[] = [];
-let notificationID = 0;
-let RootContainer: Root | undefined;
-let ToastContainer: HTMLDivElement | undefined;
-
-function getNotificationContainer() {
-    // If the root container doesn't exist, create it.
-    if (!RootContainer) {
-        ToastContainer = document.createElement("div");
-        ToastContainer.id = "vc-toast-notifications-container";
-        document.body.append(ToastContainer);
-        RootContainer = createRoot(ToastContainer);
-    }
-
-    // Keep the container's position class in sync with the user's setting.
-    if (ToastContainer) {
-        ToastContainer.className = `vc-toast-notifications-position-${PluginSettings.store.position ?? "bottom-left"}`;
-    }
-
-    return RootContainer;
+interface NotificationGroup {
+    queue: Array<{ id: string; element: JSX.Element; resolve(): void; }>;
+    nextId: number;
+    root: Root;
+    container: HTMLDivElement;
 }
 
-export function setContainerPosition(position: string) {
-    if (ToastContainer) ToastContainer.className = `vc-toast-notifications-position-${position ?? "bottom-left"}`;
+export interface NotificationOptions {
+    group?: string;
+    position?: string;
+    timeout?: number;
+    opacity?: number;
+    maxNotifications?: number;
+}
+
+const groups = new Map<string, NotificationGroup>();
+
+function getNotificationGroup(groupId: string, position: string) {
+    let group = groups.get(groupId);
+    if (!group) {
+        const container = document.createElement("div");
+        container.id = groupId === "default" ? "vc-toast-notifications-container" : `vc-toast-notifications-container-${groupId}`;
+        document.body.append(container);
+        group = { queue: [], nextId: 0, root: createRoot(container), container };
+        groups.set(groupId, group);
+    }
+
+    group.container.className = `vc-toast-notifications-container vc-toast-notifications-position-${position}`;
+    return group;
+}
+
+export function setContainerPosition(position: string, groupId = "default") {
+    const group = groups.get(groupId);
+    if (group) group.container.className = `vc-toast-notifications-container vc-toast-notifications-position-${position}`;
 }
 
 interface BaseNotification {
@@ -59,31 +69,31 @@ export interface SystemNotification extends BaseNotification {
 
 export type NotificationData = MessageNotification | SystemNotification;
 
-export async function showNotification(notification: NotificationData) {
-    const root = getNotificationContainer();
-    const thisNotificationID = notificationID++;
+export async function showNotification(notification: NotificationData, options: NotificationOptions = {}) {
+    const group = getNotificationGroup(options.group ?? "default", options.position ?? PluginSettings.store.position ?? "bottom-left");
+    const thisNotificationID = (group.nextId++).toString();
 
     return new Promise<void>(resolve => {
         const ToastNotification = (
             <NotificationComponent
-                key={thisNotificationID.toString()}
+                key={thisNotificationID}
                 {...notification}
+                timeout={options.timeout}
+                opacity={options.opacity}
                 onClose={() => {
-                    NotificationQueue = NotificationQueue.filter(n => n.key !== thisNotificationID.toString());
+                    group.queue = group.queue.filter(n => n.id !== thisNotificationID);
                     notification.onClose?.();
-                    root.render(<>{NotificationQueue}</>);
+                    group.root.render(<>{group.queue.map(n => n.element)}</>);
                     resolve();
                 }}
             />
         );
 
-        // Push this notification into the stack.
-        NotificationQueue.push(ToastNotification);
+        group.queue.push({ id: thisNotificationID, element: ToastNotification, resolve });
 
-        // If the queue exceeds the maximum number of notifications, remove the oldest one.
-        if (NotificationQueue.length > PluginSettings.store.maxNotifications) NotificationQueue.shift();
+        if (group.queue.length > (options.maxNotifications ?? PluginSettings.store.maxNotifications)) group.queue.shift()?.resolve();
 
-        root.render(<>{NotificationQueue}</>);
+        group.root.render(<>{group.queue.map(n => n.element)}</>);
     });
 }
 
@@ -91,10 +101,11 @@ export async function showNotification(notification: NotificationData) {
  * Tears down the notification root and removes the container from the DOM.
  * Called when the plugin is disabled.
  */
-export function teardownNotifications() {
-    NotificationQueue = [];
-    RootContainer?.unmount();
-    RootContainer = undefined;
-    ToastContainer?.remove();
-    ToastContainer = undefined;
+export function teardownNotifications(groupId = "default") {
+    const group = groups.get(groupId);
+    if (!group) return;
+    for (const notification of group.queue) notification.resolve();
+    group.root.unmount();
+    group.container.remove();
+    groups.delete(groupId);
 }

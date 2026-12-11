@@ -113,8 +113,6 @@ function normalizeModDisplay(mod?: string) {
 export async function loadBadges() {
     const url = resolveBadgesUrl(settings.store.apiUrl);
 
-    console.log("CustomBadges: loadBadges start", { apiUrl: settings.store.apiUrl, resolvedUrl: url });
-
     const Native = VencordNative.pluginHelpers.GlobalBadges as PluginNative<typeof import("./native")> | null;
     let globalBadges: { users?: Record<string, unknown>; };
     try {
@@ -125,12 +123,10 @@ export async function loadBadges() {
         } else {
             // Fallback for environments where the native bridge is unavailable.
             const res = await fetch(url, { cache: "no-store" });
-            console.log("CustomBadges: fetch response", { url, status: res.status });
             if (!res.ok) throw new Error(`${url} responded with ${res.status}`);
             data = await res.json();
         }
 
-        console.log("CustomBadges: fetch data", { url, dataPreview: data && typeof data === "object" ? Object.keys(data).slice(0, 10) : typeof data });
         if (!data || typeof data !== "object") {
             throw new Error("Badge API returned invalid JSON shape");
         }
@@ -139,7 +135,6 @@ export async function loadBadges() {
         lastLoadError = null;
     } catch (e) {
         lastLoadError = e instanceof Error ? e.message : String(e);
-        console.log("CustomBadges: loadBadges error", { url, error: lastLoadError, errorObject: e });
         new Logger("GlobalBadges").error(
             `Failed to load badges from ${url}. If you changed the "API URL" setting, make sure it points to a GlobalBadges-compatible server (default: https://patchcord.itssolar.dev/badges.json) or a static badges.json file.`,
             e
@@ -152,7 +147,6 @@ export async function loadBadges() {
 
     if (typeof rawUsers !== "object" || Array.isArray(rawUsers)) {
         lastLoadError = "Badge API returned an invalid users object.";
-        console.log("CustomBadges: invalid users shape", { rawUsers });
         return false;
     }
 
@@ -165,16 +159,10 @@ export async function loadBadges() {
                 const badgeUrl = typeof badge.badge === "string" ? badge.badge : "";
                 const mod = typeof badge.mod === "string" ? badge.mod.toLowerCase() : undefined;
 
-                if (!badgeUrl || !tooltip) {
-                    console.log("CustomBadges: skipping invalid badge entry", { userId: key, badge });
-                    return null;
-                }
+                if (!badgeUrl || !tooltip) return null;
 
                 const allowed = !mod || mod === "patchcord";
-                if (!allowed) {
-                    console.log("CustomBadges: skipping non-PatchCord badge", { userId: key, badge, mod });
-                    return null;
-                }
+                if (!allowed) return null;
 
                 const renderedTooltip = tooltip;
 
@@ -186,13 +174,7 @@ export async function loadBadges() {
                 };
             })
             .filter(badge => badge !== null);
-
-        if (rawBadges.length && !filteredUsers[key].length) {
-            console.log("CustomBadges: all PatchCord badges filtered out for user", { userId: key, rawBadges });
-        }
     }
-
-    console.log("CustomBadges: filtered badges ready", { filteredUserCount: Object.keys(filteredUsers).length });
 
     GlobalBadges = filteredUsers;
 

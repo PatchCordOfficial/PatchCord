@@ -20,10 +20,11 @@ import "./style.css";
 
 import { findGroupChildrenByChildId, NavContextMenuPatchCallback } from "@api/ContextMenu";
 import { definePluginSettings } from "@api/Settings";
+import { Card } from "@components/Card";
+import ErrorBoundary from "@components/ErrorBoundary";
 import { Flex } from "@components/Flex";
 import { HeadingSecondary } from "@components/Heading";
 import { Paragraph } from "@components/Paragraph";
-import ErrorBoundary from "@components/ErrorBoundary";
 import { Devs, EquicordDevs } from "@utils/constants";
 import { classNameFactory } from "@utils/css";
 import { Margins } from "@utils/margins";
@@ -225,11 +226,22 @@ function isUncategorized(objChannel: { channel: Channel; comparator: number; }) 
 
 export default definePlugin({
     name: "ShowHiddenChannels",
-    description: "Show channels that you do not have access to view.",
+    description: "Show unavailable channels using the information Discord sends to your client.",
     tags: ["Servers", "Utility"],
     authors: [Devs.BigDuck, Devs.AverageReactEnjoyer, Devs.D3SOX, Devs.Ven, Devs.Nuckyz, Devs.Nickyux, Devs.Rini, EquicordDevs.Oggetto, EquicordDevs.Solar],
     isModified: true,
     settings,
+
+    settingsAboutComponent() {
+        return (
+            <Card variant="danger">
+                <HeadingSecondary>Hidden channel names</HeadingSecondary>
+                <Paragraph>
+                    Discord sends some channels and categories as “No Access”. ShowHiddenChannels can display names when Discord provides them.
+                </Paragraph>
+            </Card>
+        );
+    },
 
     contextMenus: {
         "guild-context": GuildContextMenuPatch,

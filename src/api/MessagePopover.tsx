@@ -20,6 +20,7 @@ import ErrorBoundary from "@components/ErrorBoundary";
 import { Logger } from "@utils/Logger";
 import { IconComponent } from "@utils/types";
 import { Channel, Message } from "@vencord/discord-types";
+import { ChannelStore } from "@webpack/common";
 import type { ComponentType, MouseEventHandler } from "react";
 
 import { useSettings } from "./Settings";
@@ -32,11 +33,13 @@ export interface MessagePopoverButtonItem {
     icon: ComponentType<any>,
     message: Message,
     channel: Channel,
-    onClick?: MouseEventHandler<HTMLButtonElement>,
-    onContextMenu?: MouseEventHandler<HTMLButtonElement>;
+    onClick?: MouseEventHandler<HTMLElement>,
+    onContextMenu?: MouseEventHandler<HTMLElement>;
 }
 
-export type MessagePopoverButtonFactory = (message: Message) => MessagePopoverButtonItem | null;
+type MessagePopoverButtonProps = Omit<MessagePopoverButtonItem, "message" | "channel"> & Partial<Pick<MessagePopoverButtonItem, "message" | "channel">>;
+
+export type MessagePopoverButtonFactory = (message: Message) => MessagePopoverButtonProps | null;
 export type MessagePopoverButtonData = {
     render: MessagePopoverButtonFactory;
     /**
@@ -79,7 +82,7 @@ function VencordPopoverButtons(props: { Component: React.ComponentType<MessagePo
 
                 return (
                     <ErrorBoundary noop>
-                        <Component key={key} {...item} />
+                        <Component key={key} {...item} message={item.message ?? message} channel={item.channel ?? ChannelStore.getChannel(message.channel_id)} />
                     </ErrorBoundary>
                 );
             } catch (err) {

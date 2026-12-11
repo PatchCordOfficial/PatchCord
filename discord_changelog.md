@@ -1,14 +1,17 @@
 ***
 
-# 🚀 PatchCord v1.6.10 - The Live Update!
+# PatchCord v2.3.0.0
 
-A massive shoutout to everyone for the feedback! We've been hard at work building some completely custom infrastructure to make PatchCord even better. Here is what’s new in 1.6.10:
+**Highlights**
 
-**✨ Major Features**
-- **Global Broadcast System:** Real-time announcements from the developers directly to your client! You'll now receive important updates and news as beautiful native toasts with clickable links and colored badges.
-- **Live Online Users:** Wondering who else is using PatchCord? Check out the new live real-time user counter in the Plugins settings tab to see exactly how many people are online right now!
+- Added **KeepKeybinds** for Discord desktop. Enable it before signing out to save your custom shortcuts. It restores them when you sign back in and Discord's custom keybind list is empty.
+- Added **18 plugins** and updated **162 existing plugins** from Equicord.
 
-**🎨 UI & Quality of Life**
-- **Updater Dashboard Overhaul:** We've completely ripped out the old GitHub-based updater and built a brand new, premium dashboard from scratch. It connects directly to our servers for lightning-fast update checks and will smoothly notify you of new versions without spamming you. 
+**Fixes**
 
-Download the new version with https://patchcord.itssolar.dev/download.html !
+- Updated **TypingTweaks** to show avatars and server role colours in the typing indicator.
+- Fixed **PermissionsViewer** errors when Discord's permission details are unavailable. The viewer falls back to readable permission names.
+- Updated **ShowHiddenChannels** to explain why some channels and categories appear as **No Access**. Names still appear where Discord provides them.
+- Removed repetitive debug messages from badge loading and the message cache.
+
+[Download PatchCord v2.3.0.0](https://patchcord.itssolar.dev/download.html)
