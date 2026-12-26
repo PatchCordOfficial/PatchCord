@@ -1013,7 +1013,7 @@ export default definePlugin({
                 {
                     // Select an opening message before Discord chooses its cached or network fetch path.
                     match: /function (\i)\((\i)\)\{(?=let\{guildId:\i,channelId:\i,messageId:\i,forceFetch:)/,
-                    replace: "$&if($self.deferChannelOpen($2,$1)||!($2=$self.prepareChannelOpen($2)))return;"
+                    replace: ";const betterBackreadingOpen=$1;$&if($self.deferChannelOpen($2,betterBackreadingOpen)||!($2=$self.prepareChannelOpen($2)))return;"
                 },
                 {
                     match: /(?<=jumpToMessage\(\{channelId:(\i),messageId:(\i),)flash:!0/,
